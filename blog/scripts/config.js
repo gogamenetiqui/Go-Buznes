@@ -25,6 +25,7 @@ const CONFIG = {
 
     // Fichiers
     articleFiles: [
+        'go_buznes_v1-0-0-4_retour_technique.html',
         'creer-boutique-go-buznes-2026.html',
         'comment_vendre_en_ligne_en_rdc_sans_se_faire_arnaquer.html',
         'le_marche_numerique_qui_change_le_nord-kivu.html',

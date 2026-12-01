@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Buznes : ce que la V1.0.0.4 révèle du travail de dévellopement</title>
+
+    <meta name="description"
+        content="Analyse technique de la mise à jour Go Buznes : échec de la V1.0.0.3, reprise du chantier et déploiement réussi de la V1.0.0.4">
+    <meta name="keywords"
+        content="Christian CM Go Buznes, version 1.0.0.4, mis à jour plateforme, développement logiciel RDC, Netiqui, Cycle de développement, déploiement échoué, retour arrière, tests de non-régression, stabilité application, versioning, contrôle qualité, débogage, itération logicielle, maintenance plateforme e-commerce">
+    <meta name="author" content="Netiqui Rédac">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical"
+        href="https://gogamenetiqui.github.io/Go-Buznes/blog/go_buznes_v1-0-0-4_retour_technique.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url"
+        content="https://gogamenetiqui.github.io/Go-Buznes/blog/go_buznes_v1-0-0-4_retour_technique.html">
+    <meta property="og:title" content="Go Buznes : ce que la v1.0.0.4 révèle du travail de développement">
+    <meta property="og:description" content="Analyse technique Go Buznes | GBz V1.0.0.4. Lecture : 3 min">
+    <meta property="og:image"
+        content="https://gogamenetiqui.github.io/Go-Buznes/blog/images/gbz_paysage_portrait_vendre081020261649.jpg">
+    <meta property="og:locale" content="fr_FR">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Go Buznes : ce que la v1.0.0.4 révèle du travail de développement">
+    <meta name="twitter:description" content="Analyse technique Go Buznes | GBz V1.0.0.4. Lecture : 3 min">
+    <meta name="twitter:image"
+        content="https://gogamenetiqui.github.io/Go-Buznes/blog/images/gbz_paysage_portrait_vendre081020261649.jpg">
+
+    <meta name="article-title" content="Ce que la version 1.0.0.4 révèle du travail de développement">
+    <meta name="article-subtitle" content="Go Buznes : de la v1.0.0.3 à la V1.0.0.4, retour technique">
+    <meta name="article-author" content="Netiqui Rédac">
+    <meta name="article-date" content="2026-11-06">
+    <meta name="article-category" content="Technologie / Développement">
+    <meta name="article-readtime" content="3 min">
+    <meta name="article-image" content="images/christiancm112605112026.png">
+    <meta name="article-description" content="Go Buznes : de la V1.0.0.3 à la V1.0.0.4, mis à jour de la platforme">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo_gbzns_bbk.png" alt="icon go buznes">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo_gbzns_bbk.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/doc_styles.css">
+</head>
+<body>
+    <div id="app-header"></div>
+    <main class="container">
+        <div id="app-breadcrumb"></div>
+
+        <section class="hero-banner">
+            <img src="images/christiancm112605112026.png" alt="Christian CM" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Go Buznes : ce que la v1.0.0.4 révèle du travail de développement</h1>
+                <p class="hero-subtitle">de la v1.0.0.3 à la v1.0.0.4, retour technique</p>
+                <div class="hero-meta">
+                    <div class="autor-avatar"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div class="hero-meta-text">
+                        <div><strong>Par Netiqui Rédac</strong></div>
+                        <div style="opacity: 0.8;">Publié le 06 novembre 2026</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <article class="article-body">
+                <p class="article-intro">
+                    Une mis à jour logicielle est un exercice risqué. Modifier un système qui fonctionne peut introduire des regressions invisibles, casser des dépendances ou produire des comportement inattendus.
+                    Tout équipe de développement connait cette réalité. Ce qui importe, ce n'est pas d'éviter les échecs, mais de savoir les traiter.
+                </p>
+                <div class="callout-note">
+                    <p>
+                        La plateforme Go Buznes, développée par Christian CM pour Netiqui, a traversé ce cycle.
+                        Une mise à jour vers la version 1.0.0.3 n'a pas abouti. La version 1.0.0.4, elle, a été déployée avec succès et est actuellement en ligne.
+                    </p>
+                </div>
+                <p class="section-body">Voici le déroulement de technique de cette séquence.</p>
+                <p class="section-body">
+                    La version 1.0.0.2 constituait une base fonctionnelle. Elle assurait les parcours essentiels de la plateforme : création de compte, ouverture de vitrine, publication de produits et contacter le support. Rien n'obligait à la modifier.
+                </p>
+                <p class="section-body">
+                    Toutefois, une plaforme en activité doit évoluer. Les retours utilisateurs, les besoins de performance et les corrections d'imperfections justifient des itérations régulières.
+                    C'est dans ce cadre qu'a été engagée la mise à jour vers la version 1.0.0.3.
+                </p>
+
+                <p class="section-body">
+                    Le déploiement de la v1.0.0.3 n'a pas abouti.
+                    Les causes peuvent être multiples : incompatibilité de dépendances, comportements non anticipés sur les environnements de test, ou instabilité au moment de la mise en production.
+                    Ce type d'incident est courant, y compris dans des structures bien outillées.
+                </p>
+
+                <p class="section-body">
+                    La réaction adoptée face à cet échec est instrictive. Deux options existaient : revenir définitivement à la version 1.0.0.2, ou reprendre le chantier avec une analyse des causes.
+                    La première solution est la plus simple; la seconde est la plus utile à long terme. C'est cette seconde voie qui a été choisie.
+                </p>
+
+                <p class="section-body">
+                    Concrètement, cela implique une phase de diagnostic : lecture des journeaux d'erreurs, isolation des modules défaillants, vérification des dépendances, puis redéfinition du périmètre de la mise à jour.
+                    Une mise à jou échouée n'est pas un échec du développeur; c'est une information technique sur ce qui doit être corrigé. 
+                </p>
+
+                <p class="section-body">
+                    La version 1.0.0.4 a été construite à partir de ce diagnostic. Le numéro de version n'est pas anodin : il marque une itération corrective, qui concerve la base de la v1.0.0.2 tout en intégrant les corrections nécessaires.
+                </p>
+
+                <p class="section-body">
+                    Le déploiement a été effectué avec succès et la version est actuellement en ligne. Les parcours criqtiques de la plateforme — ouverture de vitrine, publication de produits, transmission des demandes via WhatsApp vers Netiqui — sont opérationnel
+                </p>
+
+                <h2 class="section-title">Sur le plan méthodologique, plusieur étapes caractérisent ce type de reprise :</h2>
+                <p class="section-body">
+                    <ul>
+                        <li> Tests de non-regression : vérifier que les fonctionnalités existantes ne sont pas altérées.</li>
+                        <li> Validation des flux critiques : s'assurer que les parcours essentiels fonctionnent de bout en bout.</li>
+                        <li> Contrôle de stabilité : observer le comportement de la plateforme sur une période avant de considérer le déploiement comme définitif.</li>
+                        <li> Versioning clair : permettre un retour arrière contrôler si un incident survient</li>
+                    </ul>
+                    Ce sont des pratiques standards, mais leur application effective fait la différence entre une plateforme maintenue et une plateforme laissée à l'abandon.
+                </p>
+
+                <h2 class="section-title">
+                    Deux enseignements peuvent être retenus.
+                </h2>
+                <p class="section-body">
+                    Premièrement, la plateforme est suivie. Une mise à jour échouée a été analysée, corrigée et remplacée par une version fonctionnelle. 
+                    C'est le signe d'une maintenance active, et non d'un développement ponctuel abandonné après livraison.
+                </p>
+
+                <p class="section-body">
+                    Deuxièmement, l'itération a été préférée à la précipitation. Il aurait été possible de forcer le déploiément de la V1.0.0.3 pour tenir un calendrier.
+                    Le choix inverse a été fait : reprendre, tester, livrer une version stable. C'est la décision la plus coûteuse à court terme, mais la plus rationnelle à long terme.
+                </p>
+
+                <p class="section-body">
+                    Il faut également considérer le contexte. Développer et maintenir une plateforme e-commerce depuis la RDC implique des contraintes matérielles et réseau qui compliquent les cycles de test et de déploiement.
+                    Chaque version stable livrée dans cet environnement représente un travail de vérification plus lourd qu'ailleurs.
+                </p>
+
+                <p class="section-body">
+                    La séquence V1.0.0.3 - V1.0.0.4 de Go Buznes illustre un principe simple du développement logiciel : une mise à jour échouée n'est pas une faute, c'est une donnée.
+                    Ce qui compte, c'est le traitement qui en est fait. En l'occurence, le chantier a été repris, analysé et abouti à une version en ligne et fonctionnelle.
+                </p>
+
+                <p class="section-body">
+                    Pour les vendeurs et utilisateurs de la plateforme à Goma, Bukavu, Butembo, Beni, Uvira ou Masisi, l'information utile est celle-ci : la plateforme sur laquelle ils s'appuient fait l'objet d'un suivi technique réel.
+                    Ceux qui souhaitent ouvrir une vitrine peuvent le faire à l'adresse <a href="https://gogamenetiqui.github.io/Go-Buznes/">https://gogamenetiqui.github.io/Go-Buznes/</a>.
+                </p>
+            </article>
+            <aside class="sidebar">
+                <div id="sidebar-info-widget"></div>
+                <div id="sidebar-more-articles-widget"></div>
+                <div id="sidebar-app-widget"></div>
+            </aside>
+            <div id="dynamic-promo-box"></div>
+            <div id="app-cta-banner"></div>
+        </div>
+    </main>
+    <div id="app-footer"></div>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/script.js"></script>
+</body>
+</html>
